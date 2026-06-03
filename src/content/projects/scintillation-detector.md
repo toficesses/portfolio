@@ -62,8 +62,48 @@ Honest scope: the team did not fully complete the system (a calibration feature 
 
 ### Firmware
 
+![Firmware system: four detector channels, each a Leader (M) and Follower (S) ESP32 pair communicating over ESP-NOW, reporting up to the RX/TX module, which bridges to the host application over UART.](/figures/scintillation-detector/firmware-system.png)
+*Firmware system: each channel is a Leader/Follower ESP32 pair on ESP-NOW; the RX/TX module bridges all channels to the host over UART.*
+
 ![Illustration of sampling and summation during the INTEGRATE state: a signal waveform with discrete sample points marked.](/figures/scintillation-detector/integration-sampling.png)
-*Sampling and summation in the INTEGRATE state of the Leader/Follower firmware (Fig. 6).*
+*Sampling and summation in the INTEGRATE state.*
+
+#### State machines
+
+I modeled both microcontrollers as state machines before writing any firmware.
+
+![Follower state machine: IDLE → WAIT → INTEGRATE → TRANSMIT, driven by START, intREQ, and txREQ signals.](/figures/scintillation-detector/follower-state-machine.png)
+*Follower: samples and integrates from its own ADC, then transmits the sum to the Leader on request.*
+
+![Leader state machine: IDLE → WAIT → INTEGRATE → RECEIVE → MEAN → TX_RXTX, gated by ACK, START, and NEW signals.](/figures/scintillation-detector/leader-state-machine.png)
+*Leader: drives the Follower, computes the square-root-product mean of the two sums, and forwards the result to the RX/TX module.*
+
+#### Leader–Follower communication
+
+The Leader and Follower exchange a small set of messages at each state transition over ESP-NOW.
+
+![Initialization handshake: Leader sends txInitRequest, Follower replies txInitResponse with ACK, both advance to WAIT.](/figures/scintillation-detector/comm-initialization.png)
+*Initialization: the Leader requests, the Follower acknowledges, and both move to WAIT.*
+
+![Integration handshake: txIntRequest then txIntResponse synchronize the start of an integration window.](/figures/scintillation-detector/comm-integration.png)
+*Integration: the pair synchronizes the start of each integration window.*
+
+![Transmission: the Leader sends txDataRequest and the Follower replies with txDataPacket carrying its integrated sum.](/figures/scintillation-detector/comm-transmission.png)
+*Transmission: the Follower sends its integrated sum to the Leader for the mean computation.*
+
+![Termination: txStopRequest then txStopResponse return both devices to IDLE.](/figures/scintillation-detector/comm-termination.png)
+*Termination: the Leader stops the channel and both devices return to IDLE.*
+
+#### Data path to the host
+
+![Leader–RX/TX packet exchange over ESP-NOW: the Leader sends an RX DATA PACKET (MAC, status, timestamp, mean, packet ID); the RX/TX returns a TX COMMAND PACKET (START, integration period).](/figures/scintillation-detector/leader-rxtx-packet-exchange.png)
+*Leader ↔ RX/TX over ESP-NOW: data packets up, command packets down.*
+
+![RX/TX to computer table exchange over UART: the RX/TX packs every channel's data into a DATA TABLE for the application and receives a COMMANDS TABLE back.](/figures/scintillation-detector/rxtx-computer-table-exchange.png)
+*RX/TX ↔ application over UART: a DATA TABLE of all channels up, a COMMANDS TABLE down.*
+
+![Full firmware system overview combining the per-channel ESP-NOW links, the RX/TX bridge, the host application, and all packet and table structures.](/figures/scintillation-detector/full-firmware-overview.png)
+*Full firmware overview: channels, RX/TX bridge, host, and every packet and table structure together.*
 
 ### Hardware: RX/TX module
 
