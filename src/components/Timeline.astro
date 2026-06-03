@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+
+interface Item {
+  type?: 'work' | 'education';
+  logo?: string;   // path to a company logo image (work entries)
+  icon?: string;   // fallback / education icon name
+  role: string;
+  org: string;
+  period: string;
+  location?: string;
+  note?: string;
+  points?: string[];
+}
+interface Props { items: Item[]; }
+const { items } = Astro.props;
+---
+
+<ol class="timeline">
+  {items.map((it) => (
+    <li class={`timeline__item${it.type === 'education' ? ' timeline__item--edu' : ''}`}>
+      <span class="timeline__marker" aria-hidden="true">
+        {it.logo
+          ? <img src={it.logo} alt="" loading="lazy" />
+          : it.icon && <Icon name={it.icon} />}
+      </span>
+      <div class="timeline__content">
+        <p class="timeline__period">{it.period}</p>
+        <h3 class="timeline__role">{it.role}</h3>
+        <p class="timeline__org">
+          {it.org}{it.location && <span class="timeline__loc"> · {it.location}</span>}
+        </p>
+        {it.note && <p class="timeline__note">{it.note}</p>}
+        {it.points && it.points.length > 0 && (
+          <ul class="timeline__points">
+            {it.points.map((p) => <li>{p}</li>)}
+          </ul>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../consts';
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="site-header__inner" style="flex-wrap: wrap; gap: 0.8rem 1rem;">
+    <div class="hero__links">
+      <a class="iconlink" href={`mailto:${SITE.email}`}><Icon name="mail" /> Email</a>
+      <a class="iconlink" href={SITE.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
+      <a class="iconlink" href={SITE.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" /> LinkedIn</a>
+      <a class="iconlink" href={SITE.resume} target="_blank" rel="noopener"><Icon name="resume" /> Resume</a>
+    </div>
+    <p style="margin: 0; color: var(--text-faint);">© {year} Tofic Esses</p>
+  </div>
+</footer>

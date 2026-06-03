@@ -1,0 +1,53 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const { data } = project;
+---
+
+<BaseLayout title={`${data.title} — Tofic Esses`} description={data.summary}>
+  <p><a class="back-link" href="/#projects"><Icon name="arrow-left" /> Back to projects</a></p>
+
+  <header>
+    <p class="project-eyebrow">{data.category}{data.subcategory && ` · ${data.subcategory}`}</p>
+    <h1>{data.title}</h1>
+    <p class="project-summary">{data.summary}</p>
+    {data.tagline && <p class="project-tagline">{data.tagline}</p>}
+
+    <dl class="meta">
+      <dt>Status</dt>
+      <dd>{data.status}</dd>
+      <dt>Stack</dt>
+      <dd>{data.stack.join(' · ')}</dd>
+    </dl>
+
+    {(data.report_pdf || data.github_url || data.other_links?.length) && (
+      <div class="links-row" style="margin-top: 1.25rem;">
+        {data.report_pdf && (
+          <a class="iconlink" href={data.report_pdf} target="_blank" rel="noopener">
+            <Icon name="report" /> Read full report (PDF)
+          </a>
+        )}
+        {data.github_url && (
+          <a class="iconlink" href={data.github_url} target="_blank" rel="noopener">
+            <Icon name="github" /> GitHub repository
+          </a>
+        )}
+        {data.other_links?.map((link) => (
+          <a class="iconlink" href={link.url} target="_blank" rel="noopener">
+            <Icon name="link" /> {link.label}
+          </a>
+        ))}
+      </div>
+    )}
+  </header>
+
+  <hr />
+
+  <article class="prose">
+    <slot />
+  </article>
+</BaseLayout>

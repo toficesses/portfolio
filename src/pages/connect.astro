@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout title="Connect — Tofic Esses" description="Get in touch with Tofic Esses.">
+  <h1>Let's connect</h1>
+  <p class="hero__sub">
+    Have a role, a project, or a question? Drop a message below and it will land
+    straight in my inbox. Or reach me directly:
+  </p>
+
+  <div class="hero__links" style="margin-bottom: 2.25rem;">
+    <a class="iconlink" href={`mailto:${SITE.email}`}><Icon name="mail" /> {SITE.email}</a>
+    <a class="iconlink" href={SITE.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" /> LinkedIn</a>
+    <a class="iconlink" href={SITE.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
+  </div>
+
+  <form action={`https://formsubmit.co/${SITE.email}`} method="POST" style="max-width: 560px;">
+    <input type="hidden" name="_subject" value="New message from your portfolio site" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" type="text" name="name" required placeholder="Your name" />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" required placeholder="you@example.com" />
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required placeholder="Write your message..."></textarea>
+    </div>
+
+    <button class="btn" type="submit"><Icon name="mail" /> Send message</button>
+  </form>
+</BaseLayout>

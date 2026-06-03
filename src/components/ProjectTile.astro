@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const { data, slug } = project;
+
+// First segment of the status string, e.g. "Completed May 2025".
+const dateChip = data.status.split('·')[0].trim();
+---
+
+<article class="tile">
+  {data.teaser && (
+    <div class="tile-thumb">
+      <img src={data.teaser} alt={`${data.title} preview`} loading="lazy" />
+    </div>
+  )}
+  <div class="tile-body">
+    <div class="tile-eyebrow-row">
+      <p class="tile-eyebrow">{data.subcategory ?? data.category}</p>
+      {dateChip && <span class="tile-date">{dateChip}</span>}
+    </div>
+    <h3 class="tile-title"><a href={`/projects/${slug}`}>{data.title}</a></h3>
+    <p class="tile-summary">{data.summary}</p>
+    <p class="tile-tags">{data.tile_tags.join(' · ')}</p>
+
+    <div class="tile-links">
+      {data.report_pdf && (
+        <a class="iconlink" href={data.report_pdf} target="_blank" rel="noopener">
+          <Icon name="report" /> Report
+        </a>
+      )}
+      {data.github_url && (
+        <a class="iconlink" href={data.github_url} target="_blank" rel="noopener">
+          <Icon name="github" /> GitHub
+        </a>
+      )}
+    </div>
+  </div>
+</article>

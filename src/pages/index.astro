@@ -1,0 +1,142 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import Timeline from '../components/Timeline.astro';
+import { SITE } from '../consts';
+
+// Load all projects, filter drafts, sort by `order`.
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const categories = ['Chip Design', 'System Level Design', 'Other'] as const;
+const byCategory = categories.map((category) => ({
+  category,
+  items: projects.filter((p) => p.data.category === category),
+}));
+
+// Two parallel tracks (reverse-chronological by start date), shown side by side
+// so the overlap between work and study reads at a glance. Sourced from résumé.
+const experience = [
+  {
+    type: 'work',
+    logo: '/logos/berkeley.png',
+    role: 'Graduate Student Researcher · PCB Designer',
+    org: 'Rayne Research Group',
+    location: 'UC Berkeley',
+    period: 'Feb 2026 – May 2026',
+    points: [
+      'Designed a semi-flexible, miniaturized PCB for a tactile-sensing system integrated into a robotic hand, ensuring signal integrity.',
+      'Collaborated with mechanical and materials engineers to integrate the sensor into the hand.',
+    ],
+  },
+  {
+    type: 'work',
+    logo: '/logos/berkeley.png',
+    role: 'M.Eng Capstone · Hardware Designer',
+    org: 'Berkeley Sensor & Actuator Center',
+    location: 'UC Berkeley',
+    period: 'Sep 2025 – May 2026',
+    points: [
+      'Designed a 6-layer mixed-signal PCB for piezo (PMUT) signal acquisition on a full-stack ultrasound spatial-imaging device, designing for assembly, test, and programmability.',
+      'Performed board bring-up — power delivery, ICs, and firmware — to achieve full electronic-system functionality.',
+    ],
+  },
+  {
+    type: 'work',
+    logo: '/logos/silicon-labs.jpg',
+    role: 'Applications Development Intern',
+    org: 'Silicon Labs',
+    location: 'Montreal, Canada',
+    period: 'May 2024 – Aug 2024',
+    points: [
+      'Built end-device applications in C/C++ and Bash across SoC architectures, enabling OTA and bootloader updates over the IEEE 802.15.4 Thread protocol.',
+      'Implemented the first Matter Scenes Cluster (CSA-IoT) application, and wrote a Bash automation script for SDK version switching that boosted team productivity.',
+    ],
+  },
+  {
+    type: 'work',
+    logo: '/logos/mcgill.png',
+    role: 'Teaching Assistant · Electronics',
+    org: 'McGill University',
+    location: 'Montreal, Canada',
+    period: 'Sep 2023 – Apr 2024',
+    points: [
+      'Led weekly discussions, labs, and office hours supporting 100+ students in electronics.',
+    ],
+  },
+  {
+    type: 'work',
+    logo: '/logos/matrox.png',
+    role: 'RTL Design & Validation Intern',
+    org: 'Matrox Imaging (now Zebra Technologies)',
+    location: 'Montreal, Canada',
+    period: 'May 2022 – Aug 2022',
+    points: [
+      'Implemented image-processing pipelines on Xilinx FPGAs in VHDL for new framegrabber designs in industrial inspection, adhering to the Camera Link protocol.',
+      'Engineered C++ automated test suites to probe image-acquisition edge cases, verified through waveform analysis.',
+    ],
+  },
+  {
+    type: 'work',
+    logo: '/logos/mcgill.png',
+    role: 'Undergraduate Researcher',
+    org: 'Heterogeneous Integration Knowledge Team',
+    location: 'Montreal, Canada',
+    period: 'Jan 2022 – Apr 2022',
+    points: [
+      'Researched floor-planning algorithms to optimize thermal management in 3D integrated circuits.',
+      'Studied numerical methods such as simulated annealing to find local and global minima of a cost function.',
+      'Implemented simulated annealing in C++ to demonstrate optimized parameter fine-tuning.',
+    ],
+  },
+];
+
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Tofic Esses',
+  url: 'https://toficesses.net',
+  jobTitle: 'Chip & Systems Design Engineer',
+  email: `mailto:${SITE.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Bay Area',
+    addressRegion: 'CA',
+    addressCountry: 'US',
+  },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'University of California, Berkeley' },
+    { '@type': 'CollegeOrUniversity', name: 'McGill University' },
+  ],
+  sameAs: [SITE.github, SITE.linkedin],
+};
+---
+
+<BaseLayout title="Tofic Esses — Chip & Systems Design" jsonLd={personJsonLd}>
+  <Hero />
+
+  <section id="projects" style="margin-top: 3.5rem;">
+    {byCategory.map(({ category, items }) => (
+      <div style="margin-top: 2.75rem;">
+        <h2 class="category-head">{category}</h2>
+        <div class="tiles">
+          {items.map((project) => <ProjectTile project={project} />)}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section id="work" style="margin-top: 3.75rem;">
+    <h2 class="category-head">Work</h2>
+    <Timeline items={experience} />
+    <p class="work-closing">
+      Working across RTL and chip design, analog and mixed-signal hardware, embedded
+      firmware, and PCB engineering — in both industry and research — lets me reason
+      about a design holistically, from transistor to full system, and see where to
+      innovate and optimize across the stack.
+    </p>
+  </section>
+</BaseLayout>

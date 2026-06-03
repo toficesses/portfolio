@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TechIcon from '../components/TechIcon.astro';
+
+// `color` is each tool's official brand color. Items without a brand logo/color
+// (HDLs, LTspice) use the site accent; multi-color logos (MATLAB) are images.
+const groups = [
+  {
+    title: 'Digital design & HDL',
+    items: [
+      { label: 'SystemVerilog', icon: 'chip', color: 'var(--accent)' },
+      { label: 'Verilog', icon: 'chip', color: 'var(--accent)' },
+      { label: 'VHDL', icon: 'chip', color: 'var(--accent)' },
+    ],
+  },
+  {
+    title: 'EDA & physical design',
+    items: [
+      { label: 'Cadence Genus', icon: '/logos/cadence.svg' },
+      { label: 'Cadence Innovus', icon: '/logos/cadence.svg' },
+      { label: 'Cadence Pegasus', icon: '/logos/cadence.svg' },
+      { label: 'Cadence Virtuoso', icon: '/logos/cadence.svg' },
+      { label: 'Berkeley Hammer', icon: 'hammer', color: '#003262' },
+    ],
+  },
+  {
+    title: 'PCB & analog',
+    items: [
+      { label: 'KiCad', icon: 'kicad', color: '#314CB0' },
+      { label: 'Altium Designer', icon: 'altiumdesigner', color: '#A5915F' },
+      { label: 'LTspice', icon: '/logos/analog-devices.svg' },
+    ],
+  },
+  {
+    title: 'Embedded',
+    items: [
+      { label: 'ESP32', icon: 'espressif', color: '#E7352C' },
+      { label: 'STM32', icon: 'stmicroelectronics', color: '#03234B' },
+      { label: 'Arduino', icon: 'arduino', color: '#00979D' },
+    ],
+  },
+  {
+    title: 'Languages & tools',
+    items: [
+      { label: 'Python', icon: 'python', color: '#3776AB' },
+      { label: 'C', icon: 'c', color: '#5b6470' },
+      { label: 'C++', icon: 'cplusplus', color: '#00599C' },
+      { label: 'MATLAB', icon: '/logos/matlab.svg' },
+      { label: 'Git', icon: 'git', color: '#F05032' },
+      { label: 'Bash', icon: 'gnubash', color: '#4EAA25' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Tech Stack — Tofic Esses" description="Tools and technologies Tofic Esses works with.">
+  <h1>Tech stack</h1>
+  <p class="hero__sub">
+    The tools and technologies I work with, from RTL and EDA through PCB, analog,
+    embedded firmware, and software.
+  </p>
+
+  {groups.map((group) => (
+    <section style="margin-top: 2.5rem;">
+      <h2 class="category-head">{group.title}</h2>
+      <div class="stack-grid">
+        {group.items.map((item) => (
+          <div class="stack-item">
+            <TechIcon name={item.icon} color={item.color} />
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

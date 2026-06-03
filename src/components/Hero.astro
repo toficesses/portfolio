@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../consts';
+---
+
+<section class="hero">
+  <h1>Tofic Esses</h1>
+  <p class="hero__tag">Chip &amp; systems design engineer</p>
+  <p class="hero__sub">
+    UC Berkeley MEng EECS graduate. I work across the stack, from RTL and microarchitecture
+    to physical implementation, analog circuits, and full embedded hardware systems.
+  </p>
+  <p class="hero__sub hero__avail" style="margin-top: 0.6rem;">
+    <span class="hero__avail-dot" aria-hidden="true"></span>
+    Open to Digital/ASIC and System-Level Design roles.
+  </p>
+  <p class="hero__location">
+    <Icon name="location" /> Based in the Bay Area, United States.
+  </p>
+
+  <h2 class="about__subhead"><Icon name="graduation-cap" /> Education</h2>
+  <ul class="about__edu">
+    <li>
+      <strong>Master of Engineering, Electrical Engineering &amp; Computer Sciences</strong>
+      <span class="about__edu-school">UC Berkeley</span>
+      <span class="about__edu-note">Concentration in physical electronics and integrated circuits</span>
+    </li>
+    <li>
+      <strong>Bachelor of Engineering, Electrical Engineering</strong>
+      <span class="about__edu-school">McGill University</span>
+    </li>
+  </ul>
+
+  <div class="hero__links" style="margin-top: 1.6rem;">
+    <a class="btn" href="/connect"><Icon name="mail" /> Get in touch</a>
+    <a class="iconlink" href={SITE.resume} target="_blank" rel="noopener"><Icon name="resume" /> Resume</a>
+    <a class="iconlink" href={SITE.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
+    <a class="iconlink" href={SITE.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" /> LinkedIn</a>
+  </div>
+</section>
