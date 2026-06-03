@@ -7,24 +7,25 @@ teaser: "/figures/ultrasound-imaging/fig12-pcb-board.png"
 
 category: "System Level Design"
 subcategory: "Mixed-Signal System"
-status: "Completed May 2026 · UC Berkeley M.Eng Capstone · Berkeley Sensor & Actuator Center (Liwei Lin Lab) · Team of 4"
+status: "Completed May 2026 · UC Berkeley M.Eng Capstone · Berkeley Sensor & Actuator Center (Liwei Lin Lab) · Team of 6"
 stack:
   - "KiCad (6-layer mixed-signal PCB)"
-  - "Teensy 4.1 (control firmware)"
+  - "Teensy 4.1 (on-board microcontroller)"
   - "VCA5807 low-noise variable-gain amplifier"
   - "AD7606C-18 18-bit 8-channel simultaneous ADC"
   - "HV2707 + TC4427 high-voltage pulser front end"
   - "LM2733 / LM27761 / TPS22918 power management"
-  - "MATLAB k-Wave, Python / CuPy (system modeling)"
 
 report_pdf: "/reports/ultrasound-imaging.pdf"
 ---
 
 ## Overview
 
-A hardware–software co-designed **compressed ultrasound imaging** system that reconstructs a sparse 3D scene from only eight PMUT (piezoelectric micromachined ultrasonic transducer) sensors, rather than the hundreds typically required. By driving the array with optimized, mutually-incoherent transmission profiles and pairing it with a physics-based forward model and GPU-accelerated reconstruction, the system images a 5 cm × 5 cm × 20 cm field of view at millimeter-scale resolution.
+A hardware–software co-designed **compressed ultrasound imaging** system that reconstructs a sparse 3D scene from only eight PMUT (piezoelectric micromachined ultrasonic transducer) sensors, rather than the hundreds typically required. By driving the array with optimized, mutually-incoherent transmission profiles and pairing it with a physics-based forward model and GPU-accelerated reconstruction, the system images a 1 m × 1 m × 1 m field of view.
 
-This was a four-person M.Eng capstone in the Liwei Lin Lab. **My contribution was the electronic system**: the single 6-layer mixed-signal PCB that drives the PMUTs, captures their echoes, and streams digitized data to the host, plus the control firmware and PMUT characterization. The forward model (k-Wave) and FISTA reconstruction were developed collaboratively.
+This was a six-person M.Eng capstone in the Liwei Lin Lab. **My contribution was the PCB implementation**: the single 6-layer mixed-signal PCB that drives the PMUTs, captures their echoes, and streams digitized data to the host. The control firmware, PMUT characterization, forward model (k-Wave), and FISTA reconstruction were handled by other team members.
+
+> **Mentorship:** I mentored an undergraduate researcher in PCB design throughout this project — guiding them through schematic capture, layout, and board bring-up.
 
 ## What I did
 
@@ -32,8 +33,7 @@ This was a four-person M.Eng capstone in the Liwei Lin Lab. **My contribution wa
 - **Receive path**: VCA5807 low-noise variable-gain amplifier feeding an AD7606C-18 18-bit, 8-channel **simultaneous-sampling** ADC, with a TR-switch isolating the sensitive receive front end from the high-voltage transmit pulses.
 - **Power management**: LM2733 boost and LM27761 charge-pump converters for the bipolar/high-voltage rails, with a TPS22918 load switch for controlled power sequencing.
 - **6-layer mixed-signal layout**: stackup partitioned as top analog signal / analog ground / analog power / digital power / digital ground / bottom digital signal, with separated analog and digital grounds to keep high-speed digital switching noise out of the low-amplitude analog echo path.
-- **Firmware**: Teensy 4.1 code scheduling the per-PMUT transmit/receive sequence and packaging each ADC channel for the host reconstruction pipeline.
-- **PMUT characterization**: measured per-element resonant frequencies with a B&K microphone and Picoscope, sweeping 40–70 kHz, to feed the transmission-profile optimization.
+- **Board bring-up**: validated power delivery, the ICs, and end-to-end system functionality with an oscilloscope, signal generator, and multimeter.
 
 ## Results
 
@@ -43,10 +43,7 @@ This was a four-person M.Eng capstone in the Liwei Lin Lab. **My contribution wa
 | PCB                          | 6-layer mixed-signal, fabricated and assembled |
 | Acquisition                  | 18-bit, 8-channel simultaneous sampling        |
 | Transmit drive               | 15 Vpp HV pulses at PMUT resonance             |
-| Measured resonances          | 50–58 kHz across characterized elements        |
-| Reconstruction field of view | 5 cm × 5 cm × 20 cm (22,321-voxel grid)        |
-
-Per-element resonant frequencies measured during bring-up: PMUT 2 → 52 kHz, 3 → 50 kHz, 4 → 54 kHz, 5 → 52 kHz, 10 → 58 kHz. These manufacturing-driven differences directly affect emitted pressure and informed how the transmission profiles were optimized.
+| Reconstruction field of view | 1 m × 1 m × 1 m (22,321-voxel grid)            |
 
 ## Approach and key decisions
 
