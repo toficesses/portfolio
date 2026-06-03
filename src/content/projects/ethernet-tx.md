@@ -7,7 +7,7 @@ teaser: "/figures/ethernet-tx/fig2-tx-datapath.png"
 
 category: "Chip Design"
 subcategory: "Digital ASIC"
-status: "Completed May 2026 · UC Berkeley EECS 251B · Team of 2"
+status: "Completed May 2026 · UC Berkeley EECS 251B · 18-student PHY · TX Digital sub-module"
 stack:
   - "SystemVerilog"
   - "Cadence Genus (synthesis)"
@@ -22,7 +22,7 @@ report_pdf: "/reports/ethernet-tx.pdf"
 
 ## Overview
 
-Designed and physically implemented the digital transmit front end of a 1000BASE-T Gigabit Ethernet PHY, following the IEEE 802.3 Clause 40 specification. The block accepts 8-bit transmit data from GMII at 125 MHz and produces a four-symbol 4D-PAM5 vector each clock cycle, feeding downstream FIR/DAC interface lanes.
+Designed and physically implemented the **TX Digital front end** of a 1000BASE-T Gigabit Ethernet PHY — one sub-module of a complete PHY built by an 18-student EECS 251B class — following the IEEE 802.3 Clause 40 specification. The block accepts 8-bit transmit data from GMII at 125 MHz and produces a four-symbol 4D-PAM5 vector each clock cycle, feeding downstream FIR/DAC interface lanes.
 
 The datapath consists of a 33-bit LFSR side-stream scrambler (with selectable MASTER/SLAVE polynomials), a convolutional trellis encoder, a 4D-PAM5 mapper, and four lanes of two-tap FIR filters driving thermometer-coded DAC outputs.
 
